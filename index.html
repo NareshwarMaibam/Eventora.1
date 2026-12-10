@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="EVENTORA - discover, explore and register for events of every kind.">
+    <title>EVENTORA | Discover and Register for Events</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <header class="site-header">
+        <nav class="navbar" aria-label="Main navigation">
+            <a href="#home" class="logo">EVENT<span>ORA</span></a>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#events">Explore Events</a></li>
+                <li><a href="#categories">Categories</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="#events" class="btn btn-primary btn-small">Register</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- HERO -->
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <h1>Find the event worth showing up for.</h1>
+                <p>From tech conferences to music nights and college fests, browse events, read the details and reserve
+                    your seat in under a minute.</p>
+                <form class="search-bar" id="searchForm" role="search">
+                    <label for="searchInput" class="visually-hidden">Search events by name</label>
+                    <input type="text" id="searchInput" placeholder="Search events by name, e.g. Hackathon"
+                        autocomplete="off">
+                    <button type="submit" class="btn btn-primary">Search</button>
+                </form>
+                <a href="#events" class="btn btn-outline">Explore Events</a>
+            </div>
+        </section>
+
+        <!-- CATEGORIES -->
+        <section class="section" id="categories">
+            <h2>Browse by category</h2>
+            <p class="section-intro">Pick a category to filter the events below.</p>
+            <div class="category-grid" id="categoryGrid"></div>
+        </section>
+
+        <!-- UPCOMING EVENTS -->
+        <section class="section" id="events">
+            <h2>Upcoming events</h2>
+            <div class="chip-row" id="chipRow" role="group" aria-label="Filter events by category"></div>
+            <p class="result-count" id="resultCount" aria-live="polite"></p>
+            <div class="event-grid" id="eventGrid"></div>
+            <div class="no-results" id="noResults" hidden>
+                <h3>No events match your search</h3>
+                <p>Check the spelling, try a shorter name, or clear the filter.</p>
+                <button class="btn btn-outline" id="resetFilters">Show all events</button>
+            </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section class="section" id="about">
+            <h2>About EVENTORA</h2>
+            <p class="section-intro">One place to find events, whatever you are into.</p>
+            <div class="about-grid">
+                <article class="info-card">
+                    <h3>Every kind of event</h3>
+                    <p>Conferences, concerts, matches, workshops, festivals and webinars sit side by side, so you do not
+                        need five different sites.</p>
+                </article>
+                <article class="info-card">
+                    <h3>Clear details</h3>
+                    <p>Date, time, place and a plain-language description are one click away on every card.</p>
+                </article>
+                <article class="info-card">
+                    <h3>Fast registration</h3>
+                    <p>Give your name, email and phone once per event. No account needed.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section class="section" id="contact">
+            <h2>Contact us</h2>
+            <p class="section-intro">Questions about an event or want to list yours? Get in touch.</p>
+            <div class="contact-box">
+                <p><strong>Email:</strong> <a href="mailto:hello@eventora.example">hello@eventora.example</a></p>
+                <p><strong>Phone:</strong> <a href="tel:+10000000000">+1 000 000 0000</a></p>
+                <p><strong>Address:</strong> 12 Innovation Street, Tech Park</p>
+                <p class="social-links">
+                    <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                    <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a>
+                    <a href="https://x.com" target="_blank" rel="noopener noreferrer">X</a>
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <a href="#home" class="logo">EVENT<span>ORA</span></a>
+        <ul class="footer-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#events">Events</a></li>
+            <li><a href="#categories">Categories</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <p class="social-links">
+            <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a href="https://x.com" target="_blank" rel="noopener noreferrer">X</a>
+        </p>
+        <p class="copyright">&copy; 2026 EVENTORA. Demo project. Events shown are fictional.</p>
+    </footer>
+
+    <!-- EVENT DETAILS MODAL -->
+    <div class="modal" id="detailsModal" role="dialog" aria-modal="true" aria-labelledby="detailsTitle" hidden>
+        <div class="modal-box">
+            <button class="modal-close" data-close aria-label="Close details">&times;</button>
+            <div class="modal-banner" id="detailsBanner"></div>
+            <h3 id="detailsTitle"></h3>
+            <p class="modal-category" id="detailsCategory"></p>
+            <p id="detailsDescription"></p>
+            <ul class="detail-list">
+                <li><strong>Date and time:</strong> <span id="detailsDate"></span></li>
+                <li><strong>Location:</strong> <span id="detailsLocation"></span></li>
+            </ul>
+            <button class="btn btn-primary" id="detailsRegister">Register for this event</button>
+        </div>
+    </div>
+
+    <!-- REGISTRATION MODAL -->
+    <div class="modal" id="registerModal" role="dialog" aria-modal="true" aria-labelledby="registerTitle" hidden>
+        <div class="modal-box">
+            <button class="modal-close" data-close aria-label="Close registration">&times;</button>
+            <div id="registerFormView">
+                <h3 id="registerTitle">Register</h3>
+                <p class="selected-event">Event: <strong id="registerEventName"></strong></p>
+                <p class="notice">Demo only: no server is connected, so your details are not saved or sent anywhere.</p>
+                <form id="registerForm" novalidate>
+                    <div class="field">
+                        <label for="fullName">Full name</label>
+                        <input type="text" id="fullName" name="fullName" autocomplete="name">
+                        <span class="error" id="nameError"></span>
+                    </div>
+                    <div class="field">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" autocomplete="email">
+                        <span class="error" id="emailError"></span>
+                    </div>
+                    <div class="field">
+                        <label for="phone">Phone number</label>
+                        <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="+1 555 123 4567">
+                        <span class="error" id="phoneError"></span>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Confirm registration</button>
+                </form>
+            </div>
+            <div id="registerSuccessView" hidden>
+                <h3>You are registered</h3>
+                <p id="successMessage"></p>
+                <p class="notice">This was a demonstration. No registration was stored.</p>
+                <button class="btn btn-outline" data-close>Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
